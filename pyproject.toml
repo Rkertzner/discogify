@@ -1,0 +1,71 @@
+[project]
+name = "discogify"
+version = "0.1.0"
+description = "Local-first sonic similarity engine for vinyl collections"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    # pipeline stages
+    "cython>=0.29.0",          # required to build madmom from source
+    "setuptools>=68.0.0",      # required by madmom's setup.py (no-build-isolation)
+    "playwright>=1.40.0",
+    "yt-dlp>=2024.1.0",
+    "librosa>=0.10.0",
+    "soundfile>=0.12.0",
+    "madmom>=0.16.1",
+    "transformers>=4.35.0",
+    "torch>=2.1.0",
+    "numpy>=1.26.0",
+    "pandas>=2.1.0",
+    "mutagen>=1.47.0",
+    # playlist
+    "google-api-python-client>=2.100.0",
+    "google-auth-oauthlib>=1.1.0",
+    # ui
+    "streamlit>=1.30.0",
+    # shared
+    "python-dotenv>=1.0.0",
+    "psutil>=5.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "mypy>=1.7.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+discogify = "discogify.pipeline:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/discogify", "src/app"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+exclude = ["src/app/"]
+
+# madmom's setup.py requires Cython, numpy, and wheel at build time but doesn't
+# declare them as build dependencies. Install order for a fresh environment:
+#
+#   uv pip install cython numpy wheel
+#   uv pip install --no-build-isolation madmom
+#   uv pip install -e ".[dev]"
+#
+[tool.uv]
+no-build-isolation-package = ["madmom"]
+
+[tool.ruff]
+src = ["src"]
+target-version = "py311"
+line-length = 100

@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+*.egg-info/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Project artifacts
+discogify.db
+discogify.db-shm
+discogify.db-wal
+discogify.log
+audio_cache/
+collection_cache.csv
+collection_cache.json
+
+# Secrets / OAuth tokens
+client_secret.json
+.youtube_token.json
+
+# Env
+.env
+*.env
+
+# OS
+.DS_Store
